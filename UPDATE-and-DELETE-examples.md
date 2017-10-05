@@ -70,3 +70,20 @@ This database can be defined in Entity Framework as the following set of objects
     public DbSet<Student>       StudentsSet         { get; set; }
     public DbSet<Course>        CoursesSet          { get; set; }
     public DbSet<Registration>  RegistrationsSet    { get; set; }  
+
+Using these objects, we may construct a query that identifies Registrations records for a student or a group of students:
+
+                var recordSet = (   from students in ctx.StudentsSet
+                                    join registrations in ctx.RegistrationsSet 
+                                        on students.StudentId equals registrations.StudentId
+                                    where students.LastName == "Petrov"
+                                    select registrations).AsNoTracking();
+
+Now, having an IQuerable instance identifying a set of Registration records, we may:
+1. Delete from the database all records belonging to this set:  
+     `recordSet.Delete();`  
+
+2. Or update all the records in this set changing, for example, RegistrationDate:  
+     `recordSet.Update(new { RegistrationDate = DateTime.UtcNow });`  
+
+`Update(...)` extension requires a parameter of type `Object` (predefined or anonymous), which should have properties with names matching the names of the field(s) to be updated with the values that would replace values of the corresponding fields.
