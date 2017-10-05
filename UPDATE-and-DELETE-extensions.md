@@ -7,22 +7,22 @@ Given an instance of IQueryable interface constructed using Entity Framework, **
 Let's look at some usage examples. These examples will be against a simple database containing **Students**, **Courses**, and **Registrations** tables defined as following:
 
 
-`CREATE TABLE [dbo].[Students]
-	   (
+     CREATE TABLE [dbo].[Students]  
+	   (  
 	   [StudentId] [uniqueidentifier] NOT NULL,
 	   [FirstName] [nvarchar](16) NOT NULL,
 	   [LastName] [nvarchar](32) NOT NULL,
            PRIMARY KEY CLUSTERED ([StudentId])
-	   );`
+	   );
 
-CREATE TABLE [dbo].[Courses]
+     CREATE TABLE [dbo].[Courses]
 	   (
 	   [CourseId] [uniqueidentifier] NOT NULL,
 	   [CourseName] [nvarchar](32) NOT NULL,
 		  PRIMARY KEY CLUSTERED ([CourseId])
-	   );
+	   );  
 
-CREATE TABLE [dbo].[Registrations]
+     CREATE TABLE [dbo].[Registrations]
 	   (
 	   [CourseId] [uniqueidentifier] NOT NULL,
 	   [StudentId] [uniqueidentifier] NOT NULL,
@@ -30,4 +30,5 @@ CREATE TABLE [dbo].[Registrations]
 		  PRIMARY KEY CLUSTERED ([CourseId], [StudentId]),
 		  FOREIGN KEY([CourseId])	REFERENCES [dbo].[Courses] ([CourseId])
 		  FOREIGN KEY([StudentId])	REFERENCES [dbo].[Students] ([StudentId])
-	   );
+	   );  
+
