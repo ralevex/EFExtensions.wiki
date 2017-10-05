@@ -7,7 +7,7 @@ However, there are some deficiencies in the way framework implements UPDATE and 
 * updating respective records or marking them for deletion in the context;
 * materializing changes implemented within the context to the underlying DB.
 
-Details of implementing basic CRUD operations using Entity framework outlined, for example, in framework tutorial for connected and disconnected database context scenarios.
+Details of implementing basic CRUD operations using Entity framework outlined, for example, in framework tutorial for [connected](http://www.entityframeworktutorial.net/crud-operation-in-connected-scenario-entity-framework.aspx) and [disconnected](http://www.entityframeworktutorial.net/EntityFramework4.3/update-entity-using-dbcontext.aspx) database context scenarios.
 
 The overhead introduced by loading database records into the Entity Framework context and then materializing changes to the context, usually in the form of multiple SQL statements submitted to the engine, could be justified if the logic for updates and deletions is very specific and tied to properties of individual records. However, for update and delete scenarios involving (a) multiple records that (b) can be identified by a common criteria, the overhead of loading data into the context and then materializing changes to the context is unnecessary - it would be much more efficient to offload these operations directly to the underlying database engine in the form of UPDATE or DELETE SQL statements.
 
