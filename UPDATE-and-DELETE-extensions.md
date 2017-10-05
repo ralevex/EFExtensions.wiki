@@ -32,3 +32,47 @@ Let's look at some usage examples. These examples will be against a simple datab
 		  FOREIGN KEY([StudentId])	REFERENCES [dbo].[Students] ([StudentId])
 	   );  
 
+This database can be defined in Entity Framework as the following set of objects:
+
+    [Table("[dbo].[Students]")]
+    public class Student
+        {
+        [Column("StudentId", Order = 1), Key]
+        public Guid StudentId { get; set; }
+        [Column("FirstName"), Required, MaxLength(32)]
+        public string FirstName { get; set; }
+        [Column("LastName"), Required, MaxLength(64)]
+        public string LastName { get; set; }
+        [InverseProperty(nameof(Registration.StudentObject))]
+        public virtual ICollection<Registration> RegistrationsCollection { get; set; }
+        }  
+
+    [Table("[dbo].[Courses]")]
+    public class Course
+        {
+        [Column("CourseId", Order = 1), Key]
+        public Guid CourseId { get; set; }
+        [Column("CourseName"), Required, MaxLength(64)]
+        public string CourseName { get; set; }
+        [InverseProperty(nameof(Registration.CourseObject))]
+        public virtual ICollection<Registration> RegistrationsCollection { get; set; }
+        }
+
+    [Table("[dbo].[Registrations]")]
+    public class Registration
+    {
+        [Column("CourseId", Order = 1), Key]
+        public Guid CourseId { get; set; }
+        [Column("StudentId", Order = 2), Key]
+        public Guid StudentId { get; set; }
+        [Column("RegistrationDate"), Required]
+        public DateTime RegistrationDate { get; set; }
+        [ForeignKey(nameof(CourseId))]
+        public virtual Course CourseObject { get; set; }
+        [ForeignKey(nameof(StudentId))]
+        public virtual Student StudentObject { get; set; }
+    }  
+
+    public DbSet<Student>       StudentsSet         { get; set; }
+    public DbSet<Course>        CoursesSet          { get; set; }
+    public DbSet<Registration>  RegistrationsSet    { get; set; }  
